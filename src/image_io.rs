@@ -43,3 +43,20 @@ impl ImageData {
         self.height
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn split_2x2_sorts_bytes_into_channels() {
+        let raw = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        let data = ImageData::split(2, 2, &raw);
+
+        assert_eq!(data.width(), 2);
+        assert_eq!(data.height(), 2);
+        assert_eq!(data.channels[0], vec![1, 2, 3]);
+        assert_eq!(data.channels[1], vec![4, 5, 6]);
+        assert_eq!(data.channels[2], vec![7, 8, 9]);
+    }
+}
