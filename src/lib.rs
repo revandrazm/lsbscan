@@ -55,3 +55,43 @@ impl ScanConfig {
         self.step
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_valid_values() {
+        assert!(ScanConfig::new(0.95, 5).is_ok());
+    }
+
+    #[test]
+    fn accepts_edge_values() {
+        assert!(ScanConfig::new(0.0, 1).is_ok());
+        assert!(ScanConfig::new(1.0, 100).is_ok());
+    }
+
+    #[test]
+    fn rejects_threshold_out_of_range() {
+        assert!(ScanConfig::new(-0.1, 5).is_err());
+        assert!(ScanConfig::new(1.1, 5).is_err());
+    }
+
+    #[test]
+    fn rejects_nan_threshold() {
+        assert!(ScanConfig::new(f64::NAN, 5).is_err());
+    }
+
+    #[test]
+    fn rejects_step_out_of_range() {
+        assert!(ScanConfig::new(0.95, 0).is_err());
+        assert!(ScanConfig::new(0.95, 101).is_err());
+    }
+
+    #[test]
+    fn getters_return_given_values() {
+        let config = ScanConfig::new(0.8, 10).unwrap();
+        assert_eq!(config.threshold(), 0.8);
+        assert_eq!(config.step(), 10);
+    }
+}
