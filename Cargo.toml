@@ -1,0 +1,9 @@
+[package]
+name = "lsbscan"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = "4.6.10"
+image = "0.25.10"
+statrs = "0.19.1"
