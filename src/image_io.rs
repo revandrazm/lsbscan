@@ -35,6 +35,10 @@ impl ImageData {
         }
     }
 
+    pub fn channel(&self, channel: Channel) -> &[u8] {
+        &self.channels[channel as usize]
+    }
+
     pub fn width(&self) -> u32 {
         self.width
     }
@@ -55,8 +59,8 @@ mod tests {
 
         assert_eq!(data.width(), 2);
         assert_eq!(data.height(), 2);
-        assert_eq!(data.channels[0], vec![1, 4, 7, 10]);
-        assert_eq!(data.channels[1], vec![2, 5, 8, 11]);
-        assert_eq!(data.channels[2], vec![3, 6, 9, 12]);
+        assert_eq!(data.channels[Channel::Red as usize], vec![1, 4, 7, 10]);
+        assert_eq!(data.channels[Channel::Green as usize], vec![2, 5, 8, 11]);
+        assert_eq!(data.channels[Channel::Blue as usize], vec![3, 6, 9, 12]);
     }
 }
