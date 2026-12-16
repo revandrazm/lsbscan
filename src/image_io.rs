@@ -59,8 +59,8 @@ mod tests {
 
         assert_eq!(data.width(), 2);
         assert_eq!(data.height(), 2);
-        assert_eq!(data.channels[Channel::Red as usize], vec![1, 4, 7, 10]);
-        assert_eq!(data.channels[Channel::Green as usize], vec![2, 5, 8, 11]);
-        assert_eq!(data.channels[Channel::Blue as usize], vec![3, 6, 9, 12]);
+        assert_eq!(data.channel(Channel::Red), vec![1, 4, 7, 10]);
+        assert_eq!(data.channel(Channel::Green), vec![2, 5, 8, 11]);
+        assert_eq!(data.channel(Channel::Blue), vec![3, 6, 9, 12]);
     }
 }
