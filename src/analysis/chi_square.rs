@@ -1,4 +1,5 @@
 use crate::histogram::Histogram;
+use statrs::distribution::{ChiSquared, ContinuousCDF};
 
 pub struct ChiSquareResult {
     chi_squared: f64,
@@ -30,10 +31,16 @@ impl ChiSquareResult {
             return None;
         }
 
+        let degree_of_freedom = pairs_used - 1;
+
+        let p_value = ChiSquared::new(degree_of_freedom as f64)
+            .ok()?
+            .sf(chi_squared);
+
         Some(ChiSquareResult {
             chi_squared,
-            degree_of_freedom: 0,
-            p_value: 0.0,
+            degree_of_freedom,
+            p_value,
             pairs_used,
         })
     }
