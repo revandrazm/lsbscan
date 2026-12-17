@@ -1,3 +1,8 @@
+use image::ImageReader;
+use std::path::Path;
+
+use crate::ScanError;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Channel {
     Red,
@@ -33,6 +38,21 @@ impl ImageData {
             height,
             channels,
         }
+    }
+
+    pub fn load(path: &Path) -> Result<ImageData, ScanError> {
+        let reader = ImageReader::open(path)
+            .map_err(ScanError::Io)?
+            .with_guessed_format()
+            .map_err(ScanError::Io)?;
+
+        let image = reader.decode().map_err(ScanError::Decode)?;
+
+        Ok(Self::split(
+            image.width(),
+            image.height(),
+            image.into_rgb8().as_raw(),
+        ))
     }
 
     pub fn channel(&self, channel: Channel) -> &[u8] {
