@@ -44,4 +44,20 @@ impl ChiSquareResult {
             pairs_used,
         })
     }
+
+    pub fn chi_squared(&self) -> f64 {
+        self.chi_squared
+    }
+
+    pub fn degree_of_freedom(&self) -> u64 {
+        self.degree_of_freedom
+    }
+
+    pub fn p_value(&self) -> f64 {
+        self.p_value
+    }
+
+    pub fn pairs_used(&self) -> u64 {
+        self.pairs_used
+    }
 }
