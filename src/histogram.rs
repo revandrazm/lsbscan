@@ -17,8 +17,8 @@ impl Histogram {
         }
     }
 
-    pub fn add(&mut self, channel: &[u8]) {
-        for value in channel.iter() {
+    pub fn add(&mut self, value: &[u8]) {
+        for value in value.iter() {
             self.counters[*value as usize] += 1;
 
             self.running_total += 1;
