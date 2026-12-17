@@ -17,7 +17,7 @@ impl Histogram {
         }
     }
 
-    pub fn count_channel_value(&mut self, channel: &[u8]) {
+    pub fn add(&mut self, channel: &[u8]) {
         for value in channel.iter() {
             self.counters[*value as usize] += 1;
 
