@@ -61,3 +61,67 @@ impl ChiSquareResult {
         self.pairs_used
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn histogram_from(counts: &[(u8, usize)]) -> Histogram {
+        let mut values = Vec::new();
+
+        for &(value, count) in counts {
+            values.extend(std::iter::repeat_n(value, count));
+        }
+
+        let mut histogram = Histogram::new();
+        histogram.add(&values);
+
+        histogram
+    }
+
+    #[test]
+    fn clean_histogram_gives_low_p() {
+        let histogram = histogram_from(&[
+            (200, 1000),
+            (201, 600),
+            (202, 300),
+            (203, 700),
+            (204, 900),
+            (205, 500),
+            (206, 400),
+            (207, 800),
+        ]);
+        let result = ChiSquareResult::from_histogram(&histogram).unwrap();
+
+        assert!((result.chi_squared() - 254.0).abs() < 0.5);
+        assert_eq!(result.degree_of_freedom(), 3);
+        assert_eq!(result.pairs_used(), 4);
+        assert!(result.p_value() < 0.01);
+    }
+
+    #[test]
+    fn stego_histogram_gives_high_p() {
+        let histogram = histogram_from(&[
+            (200, 805),
+            (201, 795),
+            (202, 495),
+            (203, 505),
+            (204, 706),
+            (205, 694),
+            (206, 596),
+            (207, 604),
+        ]);
+        let result = ChiSquareResult::from_histogram(&histogram).unwrap();
+
+        assert!((result.chi_squared() - 0.16).abs() < 0.05);
+        assert!((result.p_value() - 0.98).abs() < 0.01)
+    }
+
+    #[test]
+    fn one_usable_pair_is_insufficient() {
+        let histogram = histogram_from(&[(10, 20), (11, 20)]);
+        let result = ChiSquareResult::from_histogram(&histogram);
+
+        assert!(result.is_none());
+    }
+}
