@@ -37,3 +37,33 @@ impl Histogram {
         self.running_total
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counts_and_total_match_input() {
+        let channel = [0, 1, 1, 2, 255, 255, 255];
+        let mut histogram = Histogram::new();
+        histogram.add(&channel);
+
+        assert_eq!(histogram.count(0), 1);
+        assert_eq!(histogram.count(1), 2);
+        assert_eq!(histogram.count(2), 1);
+        assert_eq!(histogram.count(255), 3);
+
+        assert_eq!(histogram.total(), 7);
+    }
+
+    #[test]
+    fn pair_returns_even_and_odd_counts() {
+        let channel = [0, 1, 1, 2, 255, 255, 255];
+        let mut histogram = Histogram::new();
+        histogram.add(&channel);
+
+        assert_eq!(histogram.pair(0), (1, 2));
+        assert_eq!(histogram.pair(1), (1, 0));
+        assert_eq!(histogram.pair(127), (0, 3));
+    }
+}
