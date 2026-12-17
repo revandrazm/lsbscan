@@ -17,15 +17,20 @@ impl Histogram {
         }
     }
 
-    pub fn count_channel_value(&mut self, channel: Vec<u8>) {
+    pub fn count_channel_value(&mut self, channel: &[u8]) {
         for value in channel.iter() {
             self.counters[*value as usize] += 1;
+
             self.running_total += 1;
         }
     }
 
     pub fn count(&self, value: u8) -> u64 {
         self.counters[value as usize]
+    }
+
+    pub fn pair(&self, k: u8) -> (u64, u64) {
+        (self.count(2 * k), self.count(2 * k + 1))
     }
 
     pub fn total(&self) -> u64 {
