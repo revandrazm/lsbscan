@@ -27,4 +27,8 @@ impl Histogram {
     pub fn count(&self, value: u8) -> u64 {
         self.counters[value as usize]
     }
+
+    pub fn total(&self) -> u64 {
+        self.running_total
+    }
 }
