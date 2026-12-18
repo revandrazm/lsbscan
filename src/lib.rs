@@ -1,4 +1,5 @@
-use std::fmt;
+use std::{fmt, path::Path};
+use crate::analysis::chi_square::{ChannelReport};
 
 pub mod analysis;
 pub mod cli;
@@ -30,6 +31,12 @@ pub struct ScanConfig {
     step: u8,
 }
 
+pub struct ScanReport {
+    width: u32,
+    height: u32,
+    reports: [ChannelReport; 3],
+}
+
 impl ScanConfig {
     pub fn new(threshold: f64, step: u8) -> Result<Self, ScanError> {
         if !(0.0..=1.0).contains(&threshold) {
@@ -54,6 +61,10 @@ impl ScanConfig {
     pub fn step(&self) -> u8 {
         self.step
     }
+}
+
+pub fn scan(path: &Path, config: &ScanConfig) -> Result<ScanReport, ScanError> {
+
 }
 
 #[cfg(test)]
