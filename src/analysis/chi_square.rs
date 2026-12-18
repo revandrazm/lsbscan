@@ -8,6 +8,12 @@ pub struct ChiSquareResult {
     pairs_used: u64,
 }
 
+pub struct WindowResult {
+    percent: u8,
+    pixel_count: usize,
+    chi_square: Option<ChiSquareResult>,
+}
+
 impl ChiSquareResult {
     pub fn from_histogram(histogram: &Histogram) -> Option<ChiSquareResult> {
         let mut chi_squared = 0.0;
@@ -59,6 +65,20 @@ impl ChiSquareResult {
 
     pub fn pairs_used(&self) -> u64 {
         self.pairs_used
+    }
+}
+
+impl WindowResult {
+    pub fn percent(&self) -> u8 {
+        self.percent
+    }
+
+    pub fn pixel_count(&self) -> usize {
+        self.pixel_count
+    }
+
+    pub fn chi_square(&self) -> Option<&ChiSquareResult> {
+        self.chi_square.as_ref()
     }
 }
 
