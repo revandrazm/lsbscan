@@ -91,11 +91,14 @@ impl WindowResult {
 
 impl ChannelReport {
     pub fn scan(channel: Channel, values: &[u8], config: &ScanConfig) -> ChannelReport {
+        let mut estimated_percent = None;
+
         let mut histogram = Histogram::new();
         let mut windows: Vec<WindowResult> = vec![];
 
         let step = config.step();
         let mut previous = 0;
+        let mut run_ended = false;
 
         for i in 1..=100_u8.div_ceil(step) {
             let percent = min(i * step, 100);
@@ -104,11 +107,20 @@ impl ChannelReport {
             histogram.add(&values[previous..pixel_count]);
 
             previous = pixel_count;
+            let chi_square = ChiSquareResult::from_histogram(&histogram);
+
+            if let Some(result) = &chi_square {
+                if result.p_value() >= config.threshold() && !run_ended {
+                    estimated_percent = Some(percent)
+                } else {
+                    run_ended = true;
+                }
+            }
 
             let window = WindowResult {
                 percent,
                 pixel_count,
-                chi_square: ChiSquareResult::from_histogram(&histogram),
+                chi_square,
             };
 
             windows.push(window);
@@ -117,7 +129,7 @@ impl ChannelReport {
         ChannelReport {
             channel,
             windows,
-            estimated_percent: (),
+            estimated_percent,
         }
     }
 
