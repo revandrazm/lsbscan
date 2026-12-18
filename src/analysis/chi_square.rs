@@ -1,5 +1,6 @@
 use crate::{ScanConfig, histogram::Histogram, image_io::Channel};
 use statrs::distribution::{ChiSquared, ContinuousCDF};
+use std::cmp::min;
 
 pub struct ChiSquareResult {
     chi_squared: f64,
@@ -93,13 +94,17 @@ impl ChannelReport {
         let mut histogram = Histogram::new();
         let mut windows: Vec<WindowResult> = vec![];
 
-        for percent in (config.step()..101).step_by(config.step() as usize) {
+        let step = config.step();
+
+        for i in 1..=100_u8.div_ceil(step) {
+            let percent = min(i * step, 100);
+
             let pixel_count = values.len() * percent as usize / 100;
             histogram.add(&values[0..pixel_count]);
 
             let window = WindowResult {
-                percent: percent as u8,
-                pixel_count: (values.len() * percent as usize / 100),
+                percent,
+                pixel_count,
                 chi_square: ChiSquareResult::from_histogram(&histogram),
             };
 
