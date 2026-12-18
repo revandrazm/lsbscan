@@ -95,12 +95,15 @@ impl ChannelReport {
         let mut windows: Vec<WindowResult> = vec![];
 
         let step = config.step();
+        let mut previous = 0;
 
         for i in 1..=100_u8.div_ceil(step) {
             let percent = min(i * step, 100);
 
             let pixel_count = values.len() * percent as usize / 100;
-            histogram.add(&values[0..pixel_count]);
+            histogram.add(&values[previous..pixel_count]);
+
+            previous = pixel_count;
 
             let window = WindowResult {
                 percent,
