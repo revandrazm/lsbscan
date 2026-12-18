@@ -212,4 +212,17 @@ mod tests {
 
         assert!(result.is_none());
     }
+
+    #[test]
+    fn half_balanced_channel_is_flagged_near_50() {
+        let mut values: Vec<u8> = (0..20_000).map(|i| (i % 256) as u8).collect();
+        values.extend((0..20_000).map(|i| ((i % 128) * 2) as u8));
+
+        let config = ScanConfig::new(0.95, 5).unwrap();
+        let report = ChannelReport::scan(Channel::Red, &values, &config);
+
+        assert!(report.flagged());
+        let estimate = report.estimated_percent().unwrap();
+        assert!((50..=60).contains(&estimate));
+    }
 }
