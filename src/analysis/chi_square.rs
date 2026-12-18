@@ -1,4 +1,4 @@
-use crate::histogram::Histogram;
+use crate::{histogram::Histogram, image_io::Channel};
 use statrs::distribution::{ChiSquared, ContinuousCDF};
 
 pub struct ChiSquareResult {
@@ -12,6 +12,12 @@ pub struct WindowResult {
     percent: u8,
     pixel_count: usize,
     chi_square: Option<ChiSquareResult>,
+}
+
+pub struct ChannelReport {
+    channel: Channel,
+    windows: Vec<WindowResult>,
+    estimated_percent: Option<u8>,
 }
 
 impl ChiSquareResult {
@@ -79,6 +85,24 @@ impl WindowResult {
 
     pub fn chi_square(&self) -> Option<&ChiSquareResult> {
         self.chi_square.as_ref()
+    }
+}
+
+impl ChannelReport {
+    pub fn channel(&self) -> Channel {
+        self.channel
+    }
+
+    pub fn windows(&self) -> &[WindowResult] {
+        &self.windows
+    }
+
+    pub fn estimated_percent(&self) -> Option<u8> {
+        self.estimated_percent
+    }
+
+    pub fn flagged(&self) -> bool {
+        self.estimated_percent.is_some()
     }
 }
 
