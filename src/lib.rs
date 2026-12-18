@@ -1,5 +1,8 @@
+use crate::{
+    analysis::chi_square::ChannelReport,
+    image_io::{Channel, ImageData},
+};
 use std::{fmt, path::Path};
-use crate::analysis::chi_square::{ChannelReport};
 
 pub mod analysis;
 pub mod cli;
@@ -64,7 +67,19 @@ impl ScanConfig {
 }
 
 pub fn scan(path: &Path, config: &ScanConfig) -> Result<ScanReport, ScanError> {
+    let image = ImageData::load(path)?;
 
+    let reports = [
+        ChannelReport::scan(Channel::Red, image.channel(Channel::Red), config),
+        ChannelReport::scan(Channel::Green, image.channel(Channel::Green), config),
+        ChannelReport::scan(Channel::Blue, image.channel(Channel::Blue), config),
+    ];
+
+    Ok(ScanReport {
+        width: image.width(),
+        height: image.height(),
+        reports,
+    })
 }
 
 #[cfg(test)]
