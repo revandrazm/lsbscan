@@ -66,6 +66,20 @@ impl ScanConfig {
     }
 }
 
+impl ScanReport {
+    pub fn width(&self) -> u32 {
+        self.width
+    }
+
+    pub fn height(&self) -> u32 {
+        self.height
+    }
+
+    pub fn reports(&self) -> &[ChannelReport] {
+        &self.reports
+    }
+}
+
 pub fn scan(path: &Path, config: &ScanConfig) -> Result<ScanReport, ScanError> {
     let image = ImageData::load(path)?;
 
