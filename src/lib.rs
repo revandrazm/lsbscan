@@ -67,6 +67,10 @@ impl ScanConfig {
 }
 
 impl ScanReport {
+    pub fn embedded(&self) -> bool {
+        self.reports.iter().any(|report| report.flagged())
+    }
+
     pub fn width(&self) -> u32 {
         self.width
     }
