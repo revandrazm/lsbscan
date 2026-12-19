@@ -38,13 +38,17 @@ pub fn report(path: &Path, config: &ScanConfig, report: &ScanReport) -> String {
     for current_report in report.reports().iter() {
         final_report.push_str(&format!("{}:\t", current_report.channel()));
 
-        final_report.push_str(
-            &current_report
-                .estimated_percent()
-                .map_or("clean\n".to_string(), |result| {
-                    format!("flagged, ~{}% embedded\n", result)
-                }),
-        );
+        if current_report.analyzed() {
+            final_report.push_str(
+                &current_report
+                    .estimated_percent()
+                    .map_or("clean\n".to_string(), |result| {
+                        format!("flagged, ~{}% embedded\n", result)
+                    }),
+            );
+        } else {
+            final_report.push_str("not enough data\n");
+        }
     }
 
     if report.embedded() {
