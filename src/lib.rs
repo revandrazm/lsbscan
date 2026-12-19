@@ -71,6 +71,10 @@ impl ScanReport {
         self.reports.iter().any(|report| report.flagged())
     }
 
+    pub fn analyzed(&self) -> bool {
+        self.reports.iter().any(|report| report.analyzed())
+    }
+
     pub fn width(&self) -> u32 {
         self.width
     }
