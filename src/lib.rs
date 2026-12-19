@@ -41,7 +41,7 @@ pub struct ScanReport {
 }
 
 impl ScanConfig {
-    pub fn new(threshold: f64, step: u8) -> Result<Self, ScanError> {
+    pub fn new(threshold: f64, step: u8) -> Result<ScanConfig, ScanError> {
         if !(0.0..=1.0).contains(&threshold) {
             return Err(ScanError::InvalidConfig(
                 "threshold value must be between 0.0 and 1.0".to_string(),
