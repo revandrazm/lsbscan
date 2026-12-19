@@ -107,4 +107,15 @@ mod tests {
 
         assert!(text.ends_with("Result: no hidden data detected\n"));
     }
+
+    #[test]
+    fn tiny_report_shows_not_enough_data() {
+        let config = ScanConfig::new(0.95, 5).unwrap();
+        let tiny = vec![10; 8];
+        let scan = scan_report(&tiny, &tiny, &tiny, &config);
+        let text = report(Path::new("test.png"), &config, &scan);
+
+        assert!(text.contains("Red:\tnot enough data"));
+        assert!(text.ends_with("Result: not enough data to determine a conclusion\n"));
+    }
 }
