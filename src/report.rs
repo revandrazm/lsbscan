@@ -53,8 +53,10 @@ pub fn report(path: &Path, config: &ScanConfig, report: &ScanReport) -> String {
 
     if report.embedded() {
         final_report.push_str("Result: hidden data detected\n");
-    } else {
+    } else if report.analyzed() {
         final_report.push_str("Result: no hidden data detected\n");
+    } else {
+        final_report.push_str("Result: not enough data to determine a conclusion\n");
     }
 
     final_report
