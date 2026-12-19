@@ -1,9 +1,9 @@
 use std::process::ExitCode;
 
 use clap::Parser;
-use lsbscan::ScanConfig;
 use lsbscan::cli::Cli;
-use lsbscan::image_io::ImageData;
+use lsbscan::report::report;
+use lsbscan::{ScanConfig, scan};
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
@@ -16,22 +16,20 @@ fn main() -> ExitCode {
         }
     };
 
-    println!(
-        "{} -t {} -s {}",
-        cli.image_path.display(),
-        config.threshold(),
-        config.step()
-    );
-
-    let image = match ImageData::load(&cli.image_path) {
-        Ok(image) => image,
+    let scan_report = match scan(&cli.image_path, &config) {
+        Ok(scan_report) => scan_report,
         Err(error) => {
             eprintln!("{}", error);
             return ExitCode::from(2);
         }
     };
 
-    println!("w: {} h: {}", image.width(), image.height());
+    let final_report = report(&cli.image_path, &config, &scan_report);
+    print!("{}", final_report);
+
+    if scan_report.embedded() {
+        return ExitCode::from(1);
+    }
 
     ExitCode::SUCCESS
 }
