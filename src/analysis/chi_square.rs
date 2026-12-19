@@ -134,7 +134,9 @@ impl ChannelReport {
     }
 
     pub fn analyzed(&self) -> bool {
-        self.windows.iter().any(|window| window.chi_square.is_some())
+        self.windows
+            .iter()
+            .any(|window| window.chi_square.is_some())
     }
 
     pub fn channel(&self) -> Channel {
