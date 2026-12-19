@@ -5,7 +5,6 @@ use clap::{Parser, value_parser};
 #[derive(Parser)]
 #[command(version, about)]
 pub struct Cli {
-    #[arg()]
     pub image_path: PathBuf,
 
     #[arg(short, long, default_value_t = 0.95)]
