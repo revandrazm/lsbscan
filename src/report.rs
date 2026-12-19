@@ -55,3 +55,50 @@ pub fn report(path: &Path, config: &ScanConfig, report: &ScanReport) -> String {
 
     final_report
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::analysis::chi_square::ChannelReport;
+    use crate::image_io::Channel;
+
+    fn balanced() -> Vec<u8> {
+        (0..40_000).map(|i| (i % 256) as u8).collect()
+    }
+
+    fn skewed() -> Vec<u8> {
+        (0..40_000).map(|i| ((i % 128) * 2) as u8).collect()
+    }
+
+    fn scan_report(red: &[u8], green: &[u8], blue: &[u8], config: &ScanConfig) -> ScanReport {
+        ScanReport {
+            width: 200,
+            height: 200,
+            reports: [
+                ChannelReport::scan(Channel::Red, red, config),
+                ChannelReport::scan(Channel::Green, green, config),
+                ChannelReport::scan(Channel::Blue, blue, config),
+            ],
+        }
+    }
+
+    #[test]
+    fn embedded_report_shows_detected_verdict() {
+        let config = ScanConfig::new(0.95, 5).unwrap();
+        let scan = scan_report(&balanced(), &skewed(), &skewed(), &config);
+        let text = report(Path::new("test.png"), &config, &scan);
+
+        assert!(text.contains("Red:\tflagged, ~100% embedded"));
+        assert!(text.contains("Green:\tclean"));
+        assert!(text.ends_with("Result: hidden data detected\n"));
+    }
+
+    #[test]
+    fn clean_report_shows_no_data_verdict() {
+        let config = ScanConfig::new(0.95, 5).unwrap();
+        let scan = scan_report(&skewed(), &skewed(), &skewed(), &config);
+        let text = report(Path::new("test.png"), &config, &scan);
+
+        assert!(text.ends_with("Result: no hidden data detected\n"));
+    }
+}
