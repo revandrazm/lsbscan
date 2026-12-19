@@ -1,5 +1,5 @@
 use image::ImageReader;
-use std::path::Path;
+use std::{fmt, path::Path};
 
 use crate::ScanError;
 
@@ -14,6 +14,16 @@ pub struct ImageData {
     width: u32,
     height: u32,
     channels: [Vec<u8>; 3],
+}
+
+impl fmt::Display for Channel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Channel::Red => write!(f, "Red"),
+            Channel::Green => write!(f, "Green"),
+            Channel::Blue => write!(f, "Blue"),
+        }
+    }
 }
 
 impl ImageData {
