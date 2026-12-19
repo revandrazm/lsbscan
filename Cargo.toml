@@ -2,6 +2,7 @@
 name = "lsbscan"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
 description = "Detects LSB steganography in PNG images."
 license = "MIT"
 repository = "https://github.com/revandrazm/lsbscan"
