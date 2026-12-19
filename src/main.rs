@@ -29,6 +29,8 @@ fn main() -> ExitCode {
 
     if scan_report.embedded() {
         return ExitCode::from(1);
+    } else if !scan_report.analyzed() {
+        return ExitCode::from(2);
     }
 
     ExitCode::SUCCESS
