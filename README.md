@@ -37,7 +37,7 @@ Blue:	flagged, ~50% embedded
 Result: hidden data detected
 ```
 
-Exit codes: `0` clean, `1` hidden data detected, `2` error.
+Exit codes: `0` clean, `1` hidden data detected, `2` error or image too small to analyze.
 
 ## How it works
 
