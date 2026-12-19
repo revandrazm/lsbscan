@@ -37,7 +37,7 @@ impl ImageData {
             Vec::with_capacity(image_size),
         ];
 
-        for pixel in raw_bytes.chunks_exact(3) {
+        for pixel in raw_bytes.as_chunks::<3>().0 {
             channels[0].push(pixel[0]);
             channels[1].push(pixel[1]);
             channels[2].push(pixel[2]);
