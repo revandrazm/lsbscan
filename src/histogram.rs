@@ -1,6 +1,5 @@
 pub struct Histogram {
     counters: [u64; 256],
-    running_total: u64,
 }
 
 impl Default for Histogram {
@@ -11,17 +10,12 @@ impl Default for Histogram {
 
 impl Histogram {
     pub fn new() -> Histogram {
-        Histogram {
-            counters: [0; 256],
-            running_total: 0,
-        }
+        Histogram { counters: [0; 256] }
     }
 
     pub fn add(&mut self, value: &[u8]) {
         for value in value.iter() {
             self.counters[*value as usize] += 1;
-
-            self.running_total += 1;
         }
     }
 
@@ -31,10 +25,6 @@ impl Histogram {
 
     pub fn pair(&self, k: u8) -> (u64, u64) {
         (self.count(2 * k), self.count(2 * k + 1))
-    }
-
-    pub fn total(&self) -> u64 {
-        self.running_total
     }
 }
 
@@ -52,8 +42,6 @@ mod tests {
         assert_eq!(histogram.count(1), 2);
         assert_eq!(histogram.count(2), 1);
         assert_eq!(histogram.count(255), 3);
-
-        assert_eq!(histogram.total(), 7);
     }
 
     #[test]
