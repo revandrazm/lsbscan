@@ -40,7 +40,7 @@ impl ChiSquareResult {
             pairs_used += 1;
         }
 
-        if pairs_used < 2 {
+        if pairs_used < 16 {
             return None;
         }
 
@@ -173,42 +173,30 @@ mod tests {
         histogram
     }
 
+    fn repeated(pattern: [usize; 8]) -> Histogram {
+        let counts: Vec<(u8, usize)> = (0..32).map(|i| (200 + i as u8, pattern[i % 8])).collect();
+
+        histogram_from(&counts)
+    }
+
     #[test]
     fn clean_histogram_gives_low_p() {
-        let histogram = histogram_from(&[
-            (200, 1000),
-            (201, 600),
-            (202, 300),
-            (203, 700),
-            (204, 900),
-            (205, 500),
-            (206, 400),
-            (207, 800),
-        ]);
+        let histogram = repeated([1000, 600, 300, 700, 900, 500, 400, 800]);
         let result = ChiSquareResult::from_histogram(&histogram).unwrap();
 
-        assert!((result.chi_squared() - 254.0).abs() < 0.5);
-        assert_eq!(result.degree_of_freedom(), 3);
-        assert_eq!(result.pairs_used(), 4);
+        assert!((result.chi_squared() - 1015.2).abs() < 0.5);
+        assert_eq!(result.degree_of_freedom(), 15);
+        assert_eq!(result.pairs_used(), 16);
         assert!(result.p_value() < 0.01);
     }
 
     #[test]
     fn stego_histogram_gives_high_p() {
-        let histogram = histogram_from(&[
-            (200, 805),
-            (201, 795),
-            (202, 495),
-            (203, 505),
-            (204, 706),
-            (205, 694),
-            (206, 596),
-            (207, 604),
-        ]);
+        let histogram = repeated([805, 795, 495, 505, 706, 694, 596, 604]);
         let result = ChiSquareResult::from_histogram(&histogram).unwrap();
 
-        assert!((result.chi_squared() - 0.16).abs() < 0.05);
-        assert!((result.p_value() - 0.98).abs() < 0.01)
+        assert!((result.chi_squared() - 0.64).abs() < 0.05);
+        assert!(result.p_value() > 0.99);
     }
 
     #[test]
