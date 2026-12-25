@@ -64,6 +64,8 @@ Fixtures in `tests/fixtures/`, payload embedded with [Stegano](https://github.co
 - Plain text payloads are not 50% one-bits, which hides the fingerprint (see `photo1_text_050.png`).
 - PNG only; lossy formats destroy the LSBs.
 - Results on small images (below about 256×256) are unreliable, since there are too few pixels for a stable verdict. Very small images report "not enough data".
+- Smooth or synthetic images (gradients, flat colors, rendered graphics) can give false positives, because their natural histograms can already look like equalized pairs.
+- 16-bit PNGs are converted to 8 bits before analysis, so their real lowest bits are lost and hidden data there goes undetected.
 
 ## Test fixtures
 
