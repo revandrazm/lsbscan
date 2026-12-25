@@ -63,6 +63,7 @@ Fixtures in `tests/fixtures/`, payload embedded with [Stegano](https://github.co
 - LSB matching (±1 embedding) does not equalize pairs, so the chi-square attack does not apply.
 - Plain text payloads are not 50% one-bits, which hides the fingerprint (see `photo1_text_050.png`).
 - PNG only; lossy formats destroy the LSBs.
+- Results on small images (below about 256×256) are unreliable, since there are too few pixels for a stable verdict. Very small images report "not enough data".
 
 ## Test fixtures
 
