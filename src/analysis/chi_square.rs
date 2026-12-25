@@ -11,7 +11,6 @@ pub struct ChiSquareResult {
 
 pub struct WindowResult {
     percent: u8,
-    pixel_count: usize,
     chi_square: Option<ChiSquareResult>,
 }
 
@@ -80,10 +79,6 @@ impl WindowResult {
         self.percent
     }
 
-    pub fn pixel_count(&self) -> usize {
-        self.pixel_count
-    }
-
     pub fn chi_square(&self) -> Option<&ChiSquareResult> {
         self.chi_square.as_ref()
     }
@@ -119,7 +114,6 @@ impl ChannelReport {
 
             let window = WindowResult {
                 percent,
-                pixel_count,
                 chi_square,
             };
 
