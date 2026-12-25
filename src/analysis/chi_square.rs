@@ -213,4 +213,14 @@ mod tests {
         let estimate = report.estimated_percent().unwrap();
         assert!((50..=60).contains(&estimate));
     }
+
+    #[test]
+    fn step_that_does_not_divide_100_ends_at_100() {
+        let values = vec![0; 100];
+        let config = ScanConfig::new(0.95, 3).unwrap();
+        let report = ChannelReport::scan(Channel::Red, &values, &config);
+
+        assert_eq!(report.windows().len(), 34);
+        assert_eq!(report.windows().last().unwrap().percent(), 100);
+    }
 }
