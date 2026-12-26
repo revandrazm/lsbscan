@@ -14,3 +14,8 @@ categories = ["command-line-utilities", "multimedia::images"]
 clap = { version = "4.6.10", features = ["derive"] }
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 statrs = "0.19.1"
+iced = { version = "0.14", features = ["image"], optional = true }
+rfd = { version = "0.18", optional = true }
+
+[features]
+gui = ["dep:iced", "dep:rfd"]
