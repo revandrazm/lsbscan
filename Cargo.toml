@@ -19,3 +19,8 @@ rfd = { version = "0.18", optional = true }
 
 [features]
 gui = ["dep:iced", "dep:rfd"]
+
+[[bin]]
+name = "lsbscan-gui"
+path = "src/bin/lsbscan-gui/main.rs"
+required-features = ["gui"]
